@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ER ONE</title>
+<meta name="theme-color" content="#F6F7F9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ER ONE">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#F6F7F9;font-family:-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181D}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  iframe{display:block;border:0;width:100%;height:100%}
+  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F6F7F9;transition:opacity .3s}
+  #cover.off{opacity:0;pointer-events:none}
+  #cover img{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px rgba(91,91,246,.3)}
+  #cover p{margin:0;font-size:14px;color:#5D6470}
+  #cover a{display:none;font-size:14px;color:#4747E0;font-weight:600}
+  #cover.slow a{display:block}
+</style>
+</head>
+<body>
+<iframe id="app" title="ER ONE" src="https://script.google.com/macros/s/AKfycbwb2-bfip1dJDiSVRsAcv4ctr3eZfKlExZeCP8QRWJx1X9pyML2XUH5Mauzjpp42pwm7A/exec" allow="clipboard-write"></iframe>
+<div id="cover"><img src="icon-192.png" alt=""><p id="msg">ER ONE을 여는 중입니다</p><a id="alt" href="https://script.google.com/macros/s/AKfycbwb2-bfip1dJDiSVRsAcv4ctr3eZfKlExZeCP8QRWJx1X9pyML2XUH5Mauzjpp42pwm7A/exec" target="_blank" rel="noopener">열리지 않으면 여기를 누르세요</a></div>
+<script>
+  var cover=document.getElementById('cover'),msg=document.getElementById('msg');
+  document.getElementById('app').addEventListener('load',function(){cover.classList.add('off')});
+  setTimeout(function(){if(!cover.classList.contains('off')){cover.classList.add('slow');msg.textContent=navigator.onLine?'조금 오래 걸리고 있습니다':'인터넷 연결을 확인해 주세요'}},12000);
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
