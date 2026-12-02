@@ -81,7 +81,7 @@
     }).then(function(t){
       if(!t) throw new Error('알림 등록 정보를 받지 못했습니다.');
       toApp({er:'push-token',t:t});pushSheet(false);
-    }).catch(function(x){pushSheet(true,'알림을 켜지 못했습니다. '+String((x&&x.message)||x).slice(0,120))});
+    }).catch(function(x){var m='알림을 켜지 못했습니다. '+String((x&&x.message)||x).slice(0,160);pushSheet(true,m);toApp({er:'push-msg',m:m})});
   };
   if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.er==='open'&&d.q)toApp({er:'open',q:d.q})});
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
