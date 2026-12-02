@@ -37,7 +37,8 @@
   // ER ONE 주소에서 연 화면(구글 샌드박스)이 보낸 것만 받습니다.
   addEventListener('message',function(e){
     var f=document.getElementById('app'),src=e.source,ok=false;
-    try{ok=!!src&&src.parent===f.contentWindow}catch(x){}
+    // 구글 화면은 ER ONE 칸 안에 두세 겹으로 들어 있어서, 위로 올라가며 우리 칸 안의 화면인지 봅니다.
+    try{for(var w=src,i=0;w&&i<6&&w!==window;i++,w=w.parent){if(w===f.contentWindow){ok=true;break}}}catch(x){}
     if(!ok||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
     var d=e.data||{};
     try{

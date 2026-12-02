@@ -1,5 +1,5 @@
 // 설치용 최소 서비스 워커: 껍데기 파일만 저장하고, ER ONE 내용은 저장하지 않습니다.
-const C='er-one-shell-2', F=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
+const C='er-one-shell-3', F=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin) return;
