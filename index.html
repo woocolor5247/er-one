@@ -33,6 +33,19 @@
   var cover=document.getElementById('cover'),msg=document.getElementById('msg');
   document.getElementById('app').addEventListener('load',function(){cover.classList.add('off')});
   setTimeout(function(){if(!cover.classList.contains('off')){cover.classList.add('slow');msg.textContent=navigator.onLine?'조금 오래 걸리고 있습니다':'인터넷 연결을 확인해 주세요'}},12000);
+  // 로그인 유지: ER ONE 화면이 맡긴 로그인 표를 이 앱 페이지에 30일 동안 보관합니다.
+  // ER ONE 주소에서 연 화면(구글 샌드박스)이 보낸 것만 받습니다.
+  addEventListener('message',function(e){
+    var f=document.getElementById('app'),src=e.source,ok=false;
+    try{ok=!!src&&src.parent===f.contentWindow}catch(x){}
+    if(!ok||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+    var d=e.data||{};
+    try{
+      if(d.er==='tk-save'&&typeof d.t==='string'&&d.t.length<300) localStorage.setItem('er-tk',JSON.stringify({t:d.t,at:Date.now()}));
+      else if(d.er==='tk-drop') localStorage.removeItem('er-tk');
+      else if(d.er==='tk-get'){var v=JSON.parse(localStorage.getItem('er-tk')||'null');src.postMessage({er:'tk',t:v&&Date.now()-v.at<30*864e5?v.t:''},e.origin)}
+    }catch(x){}
+  });
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
